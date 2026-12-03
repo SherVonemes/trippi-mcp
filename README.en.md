@@ -12,6 +12,12 @@ https://trippitroppa.app/mcp
 
 This is the public integration kit for the hosted Trippi service: setup documentation, client examples, a portable agent skill, and MCP Registry metadata. It does not contain the full Trippi server or trip data. You do not need to clone this repository or run a local server to connect.
 
+Accept the organizer’s invitation, open the trip and choose **Connect your AI** in the top bar. Select your app. In Codex or Cursor you can copy the setup instructions into your chat and complete sign-in yourself. The connection panel has a first message for the trip you selected. [Participant guide in Russian](https://trippitroppa.app/help/ai-assistants.html#start).
+
+For a custom connector, use the [Trippi icon](docs/assets/trippi-icon.png) and the short description below.
+
+> Plan group trips in your AI chat. Organize bookings, edit cards, and share the itinerary.
+
 ## Start in three steps
 
 1. Sign in to [Trippi](https://trippitroppa.app). Create a trip or accept an organizer's invitation. Add dates, constraints and relevant files.
