@@ -26,6 +26,12 @@ For travel research, use the client's available web search or a configured servi
 
 For Plan updates, use the complete plan tuple required by the selected workspace schema. Removing a card from the Plan is different from deleting it. For a journey after midnight, use the actual departure date and preserve both arrival and departure timezones when known.
 
+## Write the shared plan
+
+Give stops recognizable titles such as “Museum entrance” or “Train to Rostov”. The schedule already labels the day and time. Skip “Day 1 ·” prefixes. Keep confirmed cross-day logistics and a few explicitly open questions in a shared undated memo. Read `plan.get` and `card.get` to match an existing shared undated document-reference. Update it with `card.update`, its version and full plan tuple preserving order and completion. For a new memo, the organizer calls `plan.memo.create` with a stable request ID and `payload: {title, body}`. Verify its ID in `section: "memos"` and its body in `card.get`. Keep personal sources and organizer-only questions private.
+
+When asked to start or continue a discussion, first read `comment.list`. A question about the whole trip uses `{kind: "trip", targetId: tripId}`, a specific stop uses `kind: "card"` and the actual card ID, and a day uses `kind: "day"` with its local YYYY-MM-DD date. Reuse an existing thread. Post via `comment.create` with an explicit `audience`. For a participant's general question use `"organizer"` unless they ask the group (`"everyone"`). Replies use `replyToId` and inherit their parent's audience. Guest-link discussions use a separate audience and require an explicit request to publish there. Read the same target back. Answer questions directed to the AI in chat unless asked to post them.
+
 ## Build or tidy a trip board
 
 When an organizer asks to turn a conversation into a board, read `planning.resume` and match places and decisions to existing cards. Capture only the research and choices actually discussed. Keep sources, open questions and backup options. Leave untimed ideas off the itinerary unless the user asks for plan steps.
