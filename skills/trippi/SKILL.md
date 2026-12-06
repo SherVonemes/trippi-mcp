@@ -26,6 +26,15 @@ For travel research, use the client's available web search or a configured servi
 
 For Plan updates, use the complete plan tuple required by the selected workspace schema. Removing a card from the Plan is different from deleting it. For a journey after midnight, use the actual departure date and preserve both arrival and departure timezones when known.
 
+## Build or tidy a trip board
+
+When an organizer asks to turn a conversation into a board, read `planning.resume` and match places and decisions to existing cards. Capture only the research and choices actually discussed. Keep sources, open questions and backup options. Leave untimed ideas off the itinerary unless the user asks for plan steps.
+
+1. Read `board.layout` for current positions, frames, links, locks and versions. Use `card.get` for details as needed. For a small addition, extend the relevant section without moving other work.
+2. Arrange related cards around a decision, a city or a route leg. Give each section a short title in the traveler's language. Put comparable lodging choices together, distinguish the chosen route from its alternatives and leave single unrelated cards on their own.
+3. Use `board.organize` with ordered sections and actual card IDs and expected versions. Reuse an existing appropriate frame with its ID and current version. Work separately for each audience. Preserve locked and unrelated objects. A frame already shows which cards belong together; add an arrow only for a meaningful sequence or dependency.
+4. Read `board.layout` again. Check frame members, positions and intended links, then return the board link and the result actually saved. On a conflict, read fresh versions. On a lost response, reuse the same request ID and payload.
+
 ## Files attached in this AI conversation
 
 An attachment visible to your AI is not automatically stored in Trippi. When the user asks to save it, find the intended trip/card and obtain the current version. Reuse an existing relevant card; otherwise create one private card with a stable request ID, then attach the file. File attachment and Plan inclusion are separate writes; if attachment fails, continue from the same card and explain what is missing.
