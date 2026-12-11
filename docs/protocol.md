@@ -26,7 +26,7 @@ Use discovery for authorization, token and client-registration endpoints. Do not
 
 The workspace catalog covers cards, Plan, board objects, comments, files, sources, invitations, sharing, settings and configured integrations. Use its current schemas instead of hard-coding an old action list.
 
-Read context pages until `nextCursor` is null. Check coverage and extraction status: a file being present does not mean its text was extracted. Refresh the object/version before a write. Follow each action's retry rules, then read back the changed object in the canonical service. Report partial completion explicitly.
+For a meeting or a stop, read `plan.get` and the relevant step. For a requested review of the entire trip, use `get_workspace_context` and read its pages until `nextCursor` is null. Inspect mail or Telegram only when the task needs that source and the trip role permits it. Check coverage and extraction status: a file being present does not mean its text was extracted. Refresh the object/version before a write. Follow each action's retry rules, then read back the changed object in the canonical service. Report partial completion explicitly.
 
 The MCP Registry record identifies this integration as `app.trippitroppa/trippi`. Registry metadata points to the hosted endpoint; it does not distribute a standalone server binary or certify each AI client's behavior.
 
